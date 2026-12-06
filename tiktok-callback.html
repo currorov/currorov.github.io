@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Autorización de TikTok · España en Historias</title>
+<style>
+  body{margin:0;background:#f4ecd8;color:#2b2118;font:17px/1.6 Georgia,serif}
+  main{max-width:720px;margin:0 auto;padding:40px 16px}
+  h1{color:#8b1e1e} textarea{width:100%;height:120px;font:14px monospace;box-sizing:border-box}
+  button{font:inherit;padding:8px 16px;margin-top:8px}
+</style>
+</head>
+<body><main>
+<h1>Autorización de TikTok</h1>
+<p id="msg">Leyendo la respuesta de TikTok…</p>
+<textarea id="out" readonly hidden></textarea>
+<button id="copy" hidden>Copiar</button>
+<script>
+  const p = new URLSearchParams(location.search);
+  const msg = document.getElementById('msg'), out = document.getElementById('out'), btn = document.getElementById('copy');
+  if (p.get('code')) {
+    msg.textContent = 'Autorización concedida. Copia esta dirección completa y pégala en la ventana de shorts-auto que la está pidiendo.';
+    out.value = location.href; out.hidden = false; btn.hidden = false;
+    btn.onclick = () => { out.select(); navigator.clipboard.writeText(out.value); btn.textContent = 'Copiado'; };
+  } else if (p.get('error')) {
+    msg.textContent = 'TikTok ha devuelto un error: ' + p.get('error') + ' ' + (p.get('error_description') || '');
+  } else {
+    msg.textContent = 'Esta página solo recibe la respuesta de TikTok al autorizar la herramienta interna shorts-auto.';
+  }
+</script>
+<footer><a href="./">Inicio</a> · <a href="privacidad.html">Política de privacidad</a></footer>
+</main></body>
+</html>
